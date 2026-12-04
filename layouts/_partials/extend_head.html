@@ -1,3 +1,24 @@
+{{- /* 旧站跳转新站（2026-12-04 加）：旧链接打开后自动跳到新站对应页面。
+     只在旧域名 the-second-half.github.io 生效；新站域名不受影响，避免循环。
+     保留原路径（文章 /posts/日期/、分类、关于、图片），自动补 sharecode。
+     撤销：删除下方整个 <script> 块即可。 */ -}}
+<script>
+(function () {
+  try {
+    var host = (location.hostname || '').toLowerCase();
+    if (host.indexOf('the-second-half.github.io') < 0) return;
+    var newBase = 'https://second-half-notes.app.workbuddy.host';
+    var code = 'SXDDBLOFKO';
+    var path = location.pathname || '/';
+    var query = location.search || '';
+    var hash = location.hash || '';
+    if (query.indexOf('sharecode=') >= 0) return;
+    var sep = query ? '&' : '?';
+    location.replace(newBase + path + query + sep + 'sharecode=' + code + hash);
+  } catch (e) {}
+})();
+</script>
+
 {{- /* 发布前屏蔽收录。
      hugo.toml 里 params.noindex 保持 true = 不收录；正式对外改成 false。
      注意：PaperMod 自己会输出 <meta name="robots" content="index, follow">，
